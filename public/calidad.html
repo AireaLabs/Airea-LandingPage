@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calidad del aire | Airea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+
+    <script src="assets/scripts/main.js" defer></script>
+</head>
+<body data-private-page="true" data-air-data="assets/data/air-quality.json" >
+<div class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="inicio.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea">
+            <span>Airea</span>
+        </a>
+        <p class="sidebar-title">MENÚ PRINCIPAL</p>
+        <nav class="sidebar-links">
+            <a href="inicio.html"><span class="material-symbols-rounded">home</span>Inicio</a>
+            <a href="mapa.html"><span class="material-symbols-rounded">map</span>Mapa</a>
+            <a href="calidad.html" class="active"><span class="material-symbols-rounded">air</span>Calidad del aire</a>
+            <a href="recomendaciones.html"><span class="material-symbols-rounded">health_and_safety</span>Recomendaciones</a>
+            <a href="planificar.html"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="logout-button" type="button" data-logout>
+                <span class="material-symbols-rounded">logout</span>
+                Cerrar sesión
+            </button>
+            <div class="sidebar-user">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <div class="dashboard-top">
+            <button class="mobile-menu-toggle" type="button" data-sidebar-toggle aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+            <p class="breadcrumb">Airea / Calidad del aire</p>
+            <div class="user-pill">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+        <header class="page-heading page-heading-with-action">
+            <div>
+                <h1>Detalle de calidad del aire</h1>
+                <p>Conoce los indicadores que describen las condiciones ambientales de <span data-district-name>San Isidro</span>.</p>
+            </div>
+            <span class="status-pill status-heading" data-level>Condición buena</span>
+        </header>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card aqi-card span-4">
+                <h2>Índice de calidad del aire</h2>
+                <div class="aqi-value" data-aqi>42</div>
+                <p><span data-level>Bueno</span> · Condiciones favorables</p>
+            </article>
+            <article class="dashboard-card span-4">
+                <h2>PM2.5</h2>
+                <div class="metric-value" data-pm25>8.4</div>
+                <p>µg/m³ · Partículas finas</p>
+                <span class="status-pill">Nivel bajo</span>
+            </article>
+            <article class="dashboard-card span-4">
+                <h2>PM10</h2>
+                <div class="metric-value" data-pm10>18.2</div>
+                <p>µg/m³ · Partículas inhalables</p>
+                <span class="status-pill">Nivel bajo</span>
+            </article>
+
+            <article class="dashboard-card span-7">
+                <div class="card-heading">
+                    <div>
+                        <h2>Contaminantes principales</h2>
+                        <p>Concentraciones registradas de los principales contaminantes.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">science</span>
+                </div>
+                <div class="data-list">
+                    <div class="data-row"><span>PM2.5 · Partículas finas</span><strong data-pm25-row>8.4 µg/m³</strong></div>
+                    <div class="data-row"><span>PM10 · Partículas inhalables</span><strong data-pm10-row>18.2 µg/m³</strong></div>
+                    <div class="data-row"><span>NO₂ · Dióxido de nitrógeno</span><strong data-no2>12 ppb</strong></div>
+                    <div class="data-row"><span>O₃ · Ozono</span><strong data-o3>21 ppb</strong></div>
+                </div>
+            </article>
+
+            <article class="dashboard-card span-5">
+                <div class="card-heading">
+                    <div>
+                        <h2>¿Qué significa el nivel?</h2>
+                        <p>Guía sencilla para interpretar el indicador.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">info</span>
+                </div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="status-pill status-good">Bueno · 0–50</span>
+                        <strong>Condiciones favorables</strong>
+                    </div>
+                    <div class="data-row">
+                        <span class="status-pill status-moderate">Moderado · 51–100</span>
+                        <strong>Precaución en sensibles</strong>
+                    </div>
+                    <div class="data-row">
+                        <span class="status-pill status-sensitive">Dañino para grupos sensibles · 101–150</span>
+                        <strong>Reducir esfuerzos prolongados</strong>
+                    </div>
+                    <div class="data-row">
+                        <span class="status-pill status-unhealthy">Dañino · 151–200</span>
+                        <strong>Reducir exposición</strong>
+                    </div>
+                    <div class="data-row">
+                        <span class="status-pill status-hazard">Muy dañino · 201–300</span>
+                        <strong>Evitar actividad exterior</strong>
+                    </div>
+                    <div class="data-row">
+                        <span class="status-pill status-dangerous">Peligroso · 301–500</span>
+                        <strong>Evitar la exposición</strong>
+                    </div>
+                </div>
+                <div class="info-note">El color y la clasificación ayudan a reconocer rápidamente el estado ambiental. Consulta siempre la recomendación asociada.</div>
+            </article>
+
+            <article class="dashboard-card span-6">
+                <div class="card-heading">
+                    <div>
+                        <h2>Fuente de información</h2>
+                        <p>Transparencia de los datos ambientales.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">source</span>
+                </div>
+                <p>Consulta las mediciones y reportes oficiales de calidad del aire en los portales de:</p>
+                <p><a class="enlace-fuente" href="https://www.gob.pe/9433" target="_blank" rel="noopener noreferrer">SENAMHI – Calidad del aire</a></p>
+                <p><a class="enlace-fuente" href="https://pifa.oefa.gob.pe/VigilanciaAmbiental/" target="_blank" rel="noopener noreferrer">OEFA – Vigilancia ambiental</a></p>
+            </article>
+
+            <article class="dashboard-card span-6">
+                <div class="card-heading">
+                    <div>
+                        <h2>Vigencia de la información</h2>
+                        <p>Fecha de referencia de los indicadores.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">schedule</span>
+                </div>
+                <div class="metric-value" data-update-date>07 nov. 2026</div>
+                <p><span data-update-time>08:30 a. m.</span></p>
+
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
