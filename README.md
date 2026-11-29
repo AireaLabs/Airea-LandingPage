@@ -48,24 +48,33 @@ El proyecto se organiza de la siguiente manera:
 ```text
 Airea-LandingPage/
 │
-├── .idea/                       # Configuración local de WebStorm (no versionada)
-├── .vscode/                     # Configuración del entorno de desarrollo
+├── index.html
+├── favicon.ico
+├── README.md
+├── .gitignore
 │
-├── public/                      # Archivos públicos de la aplicación
-│   │
-│   ├── assets/                  # Recursos estáticos
-│   │   ├── images/              # Imágenes y logotipos
-│   │   ├── media/               # Videos y otros recursos multimedia
-│   │   ├── scripts/             # Archivos JavaScript
-│   │   └── styles/              # Hojas de estilos CSS
-│   │
-│   ├── favicon.ico              # Icono del sitio web
-│   ├── index.html               # Página principal
-│   ├── login.html               # Página de inicio de sesión
-│   └── registro.html            # Página de registro
-│
-├── .gitignore                   # Archivos y carpetas excluidos de Git
-└── README.md                    # Documentación del proyecto
+└── public/
+    ├── login.html
+    ├── registro.html
+    ├── inicio.html
+    ├── calidad.html
+    ├── mapa.html
+    ├── recomendaciones.html
+    ├── planificar.html
+    │
+    └── assets/
+        ├── data/
+        │   └── air-quality.json
+        ├── images/
+        │   └── logo.png
+        ├── media/
+        │   └── presentation.mp4
+        ├── scripts/
+        │   └── main.js
+        └── styles/
+            ├── landing-styles.css
+            ├── styles.css
+            └── dashboard.css
 ```
 
 ## Instalación y ejecución
