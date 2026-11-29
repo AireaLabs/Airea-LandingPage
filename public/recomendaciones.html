@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendaciones | Airea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+    <script src="assets/scripts/main.js" defer></script>
+</head>
+<body data-private-page="true" data-air-data="assets/data/air-quality.json" >
+<div class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="inicio.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea">
+            <span>Airea</span>
+        </a>
+        <p class="sidebar-title">MENÚ PRINCIPAL</p>
+        <nav class="sidebar-links">
+            <a href="inicio.html"><span class="material-symbols-rounded">home</span>Inicio</a>
+            <a href="mapa.html"><span class="material-symbols-rounded">map</span>Mapa</a>
+            <a href="calidad.html"><span class="material-symbols-rounded">air</span>Calidad del aire</a>
+            <a href="recomendaciones.html" class="active"><span class="material-symbols-rounded">health_and_safety</span>Recomendaciones</a>
+            <a href="planificar.html"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="logout-button" type="button" data-logout>
+                <span class="material-symbols-rounded">logout</span>
+                Cerrar sesión
+            </button>
+            <div class="sidebar-user">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <div class="dashboard-top">
+            <button class="mobile-menu-toggle" type="button" data-sidebar-toggle aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+            <p class="breadcrumb">Airea / Recomendaciones</p>
+            <div class="user-pill">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+        <header class="page-heading">
+            <div>
+                <h1>Recomendaciones</h1>
+                <p>Consulta sugerencias preventivas según las condiciones ambientales de <span data-district-name>San Isidro</span>.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card aqi-card span-12 recommendation-main">
+                <div class="card-heading">
+                    <h2>Condición ambiental actual</h2>
+                    <span class="status-pill" data-level>Bueno</span>
+                </div>
+                <div class="recommendation-main-content">
+                    <div>
+                        <div class="aqi-value" data-aqi>42</div>
+                        <p>Índice de calidad del aire (AQI)</p>
+                    </div>
+                    <div class="recommendation-summary">
+                        <h3 data-recommendation-title>Condiciones favorables</h3>
+                        <p data-recommendation-text>Las condiciones son favorables para realizar actividades habituales al aire libre.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="dashboard-card span-4">
+                <span class="recommendation-icon material-symbols-rounded">directions_walk</span>
+                <h2>Actividad al aire libre</h2>
+                <p data-outdoor-advice>Puedes mantener tu actividad habitual y revisar las condiciones antes de salir.</p>
+            </article>
+            <article class="dashboard-card span-4">
+                <span class="recommendation-icon material-symbols-rounded">health_and_safety</span>
+                <h2>Personas sensibles</h2>
+                <p data-sensitive-advice>Presta atención a posibles molestias y reduce el esfuerzo si notas síntomas.</p>
+            </article>
+            <article class="dashboard-card span-4">
+                <span class="recommendation-icon material-symbols-rounded">schedule</span>
+                <h2>Antes de salir</h2>
+                <p>Consulta nuevamente las condiciones ambientales para revisar si hubo cambios.</p>
+            </article>
+
+            <article class="dashboard-card span-7">
+                <h2>Recomendaciones para tu día</h2>
+                <div class="recommendation-list">
+                    <div class="recommendation-item"><span class="material-symbols-rounded">check_circle</span><div><strong>Revisa el nivel ambiental</strong><p>Consulta el indicador del distrito donde realizarás tu actividad.</p></div></div>
+                    <div class="recommendation-item"><span class="material-symbols-rounded">schedule</span><div><strong>Evalúa el horario</strong><p>Compara las horas disponibles y elige una alternativa con menor índice AQI.</p></div></div>
+                    <div class="recommendation-item"><span class="material-symbols-rounded">route</span><div><strong>Considera otra ruta</strong><p>Compara los valores referenciales de las alternativas antes de desplazarte.</p></div></div>
+                </div>
+            </article>
+            <article class="dashboard-card span-5">
+                <h2>Personaliza tu evaluación</h2>
+                <p>Indica el tipo de actividad, duración, horario y contexto para recibir una recomendación.</p>
+                <a class="btn btn-primary" href="planificar.html"><span class="material-symbols-rounded">edit_calendar</span>Planificar actividad</a>
+                <div class="info-note">Consulta SENAMHI y OEFA para revisar las mediciones oficiales. Las recomendaciones no sustituyen indicaciones médicas.</div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
