@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa | Airea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="assets/scripts/main.js" defer></script>
+</head>
+<body data-private-page="true" data-air-data="assets/data/air-quality.json" >
+<div class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="inicio.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea">
+            <span>Airea</span>
+        </a>
+        <p class="sidebar-title">MENÚ PRINCIPAL</p>
+        <nav class="sidebar-links">
+            <a href="inicio.html"><span class="material-symbols-rounded">home</span>Inicio</a>
+            <a href="mapa.html" class="active"><span class="material-symbols-rounded">map</span>Mapa</a>
+            <a href="calidad.html"><span class="material-symbols-rounded">air</span>Calidad del aire</a>
+            <a href="recomendaciones.html"><span class="material-symbols-rounded">health_and_safety</span>Recomendaciones</a>
+            <a href="planificar.html"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="logout-button" type="button" data-logout>
+                <span class="material-symbols-rounded">logout</span>
+                Cerrar sesión
+            </button>
+            <div class="sidebar-user">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <div class="dashboard-top">
+            <button class="mobile-menu-toggle" type="button" data-sidebar-toggle aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+            <p class="breadcrumb">Airea / Mapa</p>
+            <div class="user-pill">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+        <header class="page-heading">
+            <div>
+                <h1>Mapa</h1>
+                <p>Explora las condiciones ambientales de diferentes zonas de Lima Metropolitana.</p>
+            </div>
+            <span class="soft-label">Lima Metropolitana</span>
+        </header>
+
+        <section class="map-layout">
+            <article class="dashboard-card map-search-card">
+                <div class="card-heading">
+                    <h2>Buscar ubicación</h2>
+                    <span class="material-symbols-rounded card-top-icon">search</span>
+                </div>
+                <p>Selecciona un distrito para consultar sus condiciones.</p>
+                <form id="district-form" class="dashboard-form">
+                    <div class="form-group">
+                        <label for="district-search">Distrito o zona</label>
+                        <input class="form-control" id="district-search" type="text" placeholder="Escribe un distrito" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>Distritos disponibles</label>
+                        <div class="district-list" id="district-list">
+                            <button class="district-button active" type="button" data-district-name="San Isidro"><span>San Isidro</span><strong>AQI 42</strong></button>
+                        </div>
+                    </div>
+                    <p class="small-note">Selecciona un distrito para consultar sus indicadores ambientales.</p>
+                    <button class="outline-button full-button" type="button" data-home-location>
+                        <span class="material-symbols-rounded">my_location</span>
+                        Volver a mi ubicación
+                    </button>
+                </form>
+                <p class="map-message" id="map-message">Selecciona un distrito para consultar sus indicadores.</p>
+            </article>
+
+            <article class="dashboard-card map-view-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Mapa de Lima Metropolitana</h2>
+                        <p>Zona de referencia: San Isidro y distritos cercanos.</p>
+                    </div>
+                    <span class="status-pill" data-map-aqi>AQI 42 · Bueno</span>
+                </div>
+                <div class="map-container" id="map">
+                    <iframe id="map-fallback" title="Mapa de Lima Metropolitana" loading="lazy" hidden src="https://www.openstreetmap.org/export/embed.html?bbox=-77.13%2C-12.17%2C-76.88%2C-11.97&amp;layer=mapnik&amp;marker=-12.0978%2C-77.0365"></iframe>
+                </div>
+                <p class="map-attribution">Mapa proporcionado por <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+            </article>
+        </section>
+
+        <section class="dashboard-card district-results-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Condiciones por distrito</h2>
+                    <p>Indicadores AQI por distrito.</p>
+                </div>
+                <span class="material-symbols-rounded card-top-icon">location_city</span>
+            </div>
+            <div class="district-table" id="district-table">
+                <div class="district-row"><div><strong>San Isidro</strong><small>Distrito seleccionado</small></div><span class="status-pill">AQI 42 · Bueno</span><a class="outline-button" href="calidad.html">Ver detalle</a></div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
