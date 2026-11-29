@@ -6,79 +6,56 @@
     <title>Crear cuenta | Airea</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles/styles.css">
+    <script src="assets/scripts/main.js" defer></script>
 </head>
 <body>
-    <main class="auth-page">
-        <section class="auth-card">
-            <a class="auth-brand" href="../index.html">
-                <img src="assets/images/logo.png" alt="Logo de Airea" class="brand-logo">
-
-                <span>
-                    <span class="brand-name">Airea</span>
-                    <span class="brand-caption">Inteligencia ambiental</span>
-                </span>
-            </a>
-            <header class="auth-heading">
-                <h1>Crea tu cuenta</h1>
-                <p>Regístrate para acceder a una experiencia personalizada.</p>
-            </header>
-            <form class="auth-form" action="../index.html" method="get">
-                <div class="form-group">
-                    <label for="full-name">Nombre</label>
-                    <input
-                        class="form-control"
-                        id="full-name"
-                        name="name"
-                        type="text"
-                        placeholder="Tu nombre"
-                        required
-                    >
+<main class="auth-page">
+    <section class="auth-card">
+        <a class="auth-brand" href="../index.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea" class="brand-logo">
+            <span><span class="brand-name">Airea</span><span class="brand-caption">Inteligencia ambiental</span></span>
+        </a>
+        <header class="auth-heading">
+            <h1>Crea tu cuenta</h1>
+            <p>Regístrate para acceder a una experiencia personalizada.</p>
+        </header>
+        <form class="auth-form" id="register-form">
+            <div class="form-group">
+                <label for="full-name">Nombre</label>
+                <input class="form-control" id="full-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Correo electrónico</label>
+                <input class="form-control" id="register-email" name="email" type="email" placeholder="usuario@correo.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Contraseña</label>
+                <div class="password-field">
+                    <input class="form-control" id="register-password" name="password" type="password" placeholder="Crea una contraseña" autocomplete="new-password" required>
+                    <button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Mostrar contraseña"><span class="material-symbols-rounded">visibility</span></button>
                 </div>
-                <div class="form-group">
-                    <label for="register-email">Correo electrónico</label>
-                    <input
-                        class="form-control"
-                        id="register-email"
-                        name="email"
-                        type="email"
-                        placeholder="usuario@correo.com"
-                        required
-                    >
+                <div class="password-rules">
+                    <p data-rule><span class="material-symbols-rounded">radio_button_unchecked</span>Mínimo 8 caracteres</p>
+                    <p data-rule><span class="material-symbols-rounded">radio_button_unchecked</span>Una letra mayúscula</p>
+                    <p data-rule><span class="material-symbols-rounded">radio_button_unchecked</span>Una letra minúscula</p>
+                    <p data-rule><span class="material-symbols-rounded">radio_button_unchecked</span>Un número</p>
                 </div>
-                <div class="form-group">
-                    <label for="register-password">Contraseña</label>
-                    <input
-                        class="form-control"
-                        id="register-password"
-                        name="password"
-                        type="password"
-                        placeholder="Crea una contraseña"
-                        required
-                    >
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirmar contraseña</label>
+                <div class="password-field">
+                    <input class="form-control" id="confirm-password" name="confirm-password" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+                    <button class="password-toggle" type="button" data-password-toggle="confirm-password" aria-label="Mostrar contraseña"><span class="material-symbols-rounded">visibility</span></button>
                 </div>
-                <div class="form-group">
-                    <label for="confirm-password">Confirmar contraseña</label>
-                    <input
-                        class="form-control"
-                        id="confirm-password"
-                        name="confirm-password"
-                        type="password"
-                        placeholder="Repite tu contraseña"
-                        required
-                    >
-                </div>
-                <button class="btn btn-primary btn-block" type="submit">
-                    <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
-                    Crear cuenta
-                </button>
-            </form>
-            <footer class="auth-footer">
-                <p>
-                    ¿Ya tienes una cuenta?
-                    <a href="login.html">Iniciar sesión</a>
-                </p>
-            </footer>
-        </section>
-    </main>
+            </div>
+            <p class="form-message" id="register-message" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" type="submit"><span class="material-symbols-rounded">person_add</span>Crear cuenta</button>
+        </form>
+        <footer class="auth-footer">
+            <p>¿Ya tienes una cuenta? <a href="login.html">Iniciar sesión</a></p>
+            <p class="auth-note"><a href="../index.html">Volver al inicio</a></p>
+        </footer>
+    </section>
+</main>
 </body>
 </html>
