@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificar actividad | Airea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+
+    <script src="assets/scripts/main.js" defer></script>
+</head>
+<body data-private-page="true" data-air-data="assets/data/air-quality.json" >
+<div class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="inicio.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea">
+            <span>Airea</span>
+        </a>
+        <p class="sidebar-title">MENÚ PRINCIPAL</p>
+        <nav class="sidebar-links">
+            <a href="inicio.html"><span class="material-symbols-rounded">home</span>Inicio</a>
+            <a href="mapa.html"><span class="material-symbols-rounded">map</span>Mapa</a>
+            <a href="calidad.html"><span class="material-symbols-rounded">air</span>Calidad del aire</a>
+            <a href="recomendaciones.html"><span class="material-symbols-rounded">health_and_safety</span>Recomendaciones</a>
+            <a href="planificar.html" class="active"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="logout-button" type="button" data-logout>
+                <span class="material-symbols-rounded">logout</span>
+                Cerrar sesión
+            </button>
+            <div class="sidebar-user">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <div class="dashboard-top">
+            <button class="mobile-menu-toggle" type="button" data-sidebar-toggle aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+            <p class="breadcrumb">Airea / Planificar actividad</p>
+            <div class="user-pill">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+        <header class="page-heading">
+            <div>
+                <h1>Planificar actividad</h1>
+                <p>Completa los datos de tu actividad para revisar las condiciones ambientales.</p>
+            </div>
+            <span class="soft-label">Planificación de actividad</span>
+        </header>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card span-7">
+                <div class="card-heading">
+                    <div>
+                        <h2>Datos de tu actividad</h2>
+                        <p>Indica qué harás, cuánto tiempo y en qué horario.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">edit_road</span>
+                </div>
+                <form class="dashboard-form planning-form" id="planning-form">
+                    <div class="form-group full-field">
+                        <label for="activity-type">Tipo de actividad</label>
+                        <select class="form-control" id="activity-type" required>
+                            <option value="">Selecciona una actividad</option>
+                            <option value="Caminata">Caminata</option>
+                            <option value="Correr">Correr</option>
+                            <option value="Ciclismo">Ciclismo</option>
+                            <option value="Actividad con niños">Actividad con niños</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duración estimada</label>
+                        <select class="form-control" id="duration" required>
+                            <option value="15">15 minutos</option>
+                            <option value="30">30 minutos</option>
+                            <option value="60" selected>60 minutos</option>
+                            <option value="90">90 minutos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-time">Horario previsto</label>
+                        <select class="form-control" id="activity-time" required>
+                            <option value="08:00">08:00 a. m.</option>
+                            <option value="10:00" selected>10:00 a. m.</option>
+                            <option value="12:00">12:00 p. m.</option>
+                            <option value="16:00">04:00 p. m.</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-field">
+                        <label for="origin">Punto de origen</label>
+                        <input class="form-control" id="origin" type="text" placeholder="Escribe el punto de origen" required>
+                    </div>
+                    <div class="form-group full-field">
+                        <label for="destination">Punto de destino</label>
+                        <input class="form-control" id="destination" type="text" placeholder="Escribe el punto de destino" required>
+                    </div>
+                    <div class="form-group full-field">
+                        <label for="context">Contexto de la actividad</label>
+                        <select class="form-control" id="context">
+                            <option value="Personal">Actividad personal</option>
+                            <option value="Salida con niños">Salida con niños</option>
+                            <option value="Persona sensible">Persona sensible</option>
+                        </select>
+                    </div>
+                    <p class="small-note full-field">La información de esta planificación no se guarda.</p>
+                    <p class="form-message full-field" id="planning-message"></p>
+                    <button class="btn btn-primary planning-submit" type="submit"><span class="material-symbols-rounded">fact_check</span>Consultar recomendación</button>
+                </form>
+            </article>
+
+            <article class="dashboard-card span-5">
+                <div class="card-heading">
+                    <div>
+                        <h2>Detalle de planificación</h2>
+                        <p>Resumen de tu actividad.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">event_available</span>
+                </div>
+                <div class="data-list planning-summary">
+                    <div class="data-row"><span>Actividad</span><strong id="summary-activity">Caminata</strong></div>
+                    <div class="data-row"><span>Duración</span><strong id="summary-duration">60 minutos</strong></div>
+                    <div class="data-row"><span>Horario</span><strong id="summary-time">10:00 a. m.</strong></div>
+                    <div class="data-row"><span>Contexto</span><strong id="summary-context">Personal</strong></div>
+                    <div class="data-row"><span>Origen</span><strong id="summary-origin">Por indicar</strong></div>
+                    <div class="data-row"><span>Destino</span><strong id="summary-destination">Por indicar</strong></div>
+                </div>
+                <div class="info-note" id="planning-result">La información de la actividad se considera junto con el nivel de calidad del aire y la duración de exposición.</div>
+            </article>
+
+            <article class="dashboard-card span-12">
+                <div class="card-heading">
+                    <div>
+                        <h2>Comparación de horarios</h2>
+                        <p>Compara los horarios y elige el que presenta mejores condiciones.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">schedule</span>
+                </div>
+                <div class="forecast-list planning-hours" data-planning-hours>
+                    <div class="forecast-item"><span>08:00 a. m.</span><strong>51</strong><small>Bueno</small></div>
+                    <div class="forecast-item best-time"><span>10:00 a. m.</span><strong>38</strong><small>Mejor horario</small></div>
+                    <div class="forecast-item"><span>12:00 p. m.</span><strong>45</strong><small>Bueno</small></div>
+                    <div class="forecast-item"><span>04:00 p. m.</span><strong>67</strong><small>Moderado</small></div>
+                </div>
+            </article>
+
+            <article class="dashboard-card span-12">
+                <div class="card-heading">
+                    <div>
+                        <h2>Comparación de rutas</h2>
+                        <p>Compara las condiciones ambientales de las rutas disponibles.</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">alt_route</span>
+                </div>
+                <div class="route-options" data-planning-routes>
+                    <article class="route-option route-recommended"><span class="route-tag"><span class="material-symbols-rounded">check_circle</span>Ruta recomendada</span><h3>Ruta A · Parque El Olivar</h3><strong>AQI 38</strong><p>Menor exposición estimada · Recorrido referencial de 2.1 km.</p></article>
+                    <article class="route-option"><span class="route-tag route-alt">Alternativa</span><h3>Ruta B · Avenida principal</h3><strong>AQI 64</strong><p>Mayor exposición estimada · Recorrido referencial de 1.8 km.</p></article>
+                </div>
+                <div class="info-note">Según los indicadores disponibles, la Ruta A presenta un índice ambiental menor.</div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
