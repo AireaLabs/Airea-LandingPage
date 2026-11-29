@@ -1,43 +1,50 @@
+/*colores y medidas generales */
 :root {
-    --background-color: #f4faff;
+    --background-color: #f4f8fa;
     --surface-color: #ffffff;
     --light-surface-color: #e6f6ff;
-
     --primary-color: #5f8fa0;
     --primary-dark-color: #3d6b7a;
     --primary-deep-color: #2a4f5a;
     --secondary-color: #2e8b7a;
-
     --text-color: #2a4f5a;
     --light-text-color: #607d8b;
     --border-color: #dce8ed;
-
     --danger-color: #d32f2f;
     --warning-color: #c88419;
-
+    --good-color: #2f8f7a;
+    --moderate-color: #e8a93a;
+    --sensitive-color: #e8821e;
+    --unhealthy-color: #d93030;
+    --hazard-color: #7a1fa2;
+    --dangerous-color: #7e2436;
     --good-background: #e6f5f2;
     --warning-background: #fff4df;
     --danger-background: #fde8e8;
-
-    --card-shadow: 0 4px 20px rgba(42, 79, 90, 0.06);
-
-    --small-radius: 8px;
-    --medium-radius: 12px;
+    --card-shadow: 0 8px 26px rgba(42, 79, 90, 0.08);
+    --small-radius: 9px;
+    --medium-radius: 14px;
     --large-radius: 20px;
 }
 
+/* Estructura base */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
     font-size: 14px;
+    line-height: 1.6;
     color: var(--text-color);
-    background-color: var(--background-color);
+    background: var(--background-color);
 }
 
 a {
@@ -49,25 +56,36 @@ button,
 input,
 select,
 textarea {
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    font: inherit;
 }
 
+button,
+a,
+input,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
 
-/*icons*/
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(95, 143, 160, 0.28);
+    outline-offset: 2px;
+}
+
 .material-symbols-rounded {
-    font-family: 'Material Symbols Rounded';
+    display: inline-block;
+    font-family: "Material Symbols Rounded";
     font-size: 21px;
     font-weight: normal;
     font-style: normal;
     line-height: 1;
-    display: inline-block;
     vertical-align: middle;
-    font-feature-settings: 'liga';
+    font-feature-settings: "liga";
 }
 
-
-/*brand*/
+/* Identidad de Airea */
 .brand-logo {
     width: 42px;
     height: 42px;
@@ -89,10 +107,9 @@ textarea {
     font-size: 10px;
 }
 
-
-/*buttons*/
+/* Botones y formularios */
 .btn {
-    min-height: 42px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -103,32 +120,33 @@ textarea {
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .btn-primary {
     color: var(--surface-color);
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark-color));
+    border-color: var(--primary-dark-color);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark-color);
-    border-color: var(--primary-dark-color);
+    background: linear-gradient(135deg, var(--primary-dark-color), var(--primary-deep-color));
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
     color: var(--primary-dark-color);
-    background-color: var(--surface-color);
-    border-color: var(--border-color);
+    background: var(--surface-color);
+    border-color: var(--primary-color);
 }
 
 .btn-secondary:hover {
-    background-color: var(--light-surface-color);
+    background: var(--light-surface-color);
 }
 
 .btn-accent {
     color: var(--surface-color);
-    background-color: var(--secondary-color);
+    background: var(--secondary-color);
     border-color: var(--secondary-color);
 }
 
@@ -136,8 +154,6 @@ textarea {
     width: 100%;
 }
 
-
-/*forms*/
 .form-group {
     display: flex;
     flex-direction: column;
@@ -152,11 +168,11 @@ textarea {
 
 .form-control {
     width: 100%;
-    min-height: 43px;
+    min-height: 44px;
     padding: 10px 12px;
     border: 1px solid var(--border-color);
     border-radius: var(--small-radius);
-    background-color: var(--surface-color);
+    background: var(--surface-color);
     color: var(--text-color);
     outline: none;
 }
@@ -167,26 +183,26 @@ textarea {
 
 .form-control:focus {
     border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(95, 143, 160, 0.12);
 }
 
-
-/*authentication*/
+/* Acceso y registro */
 .auth-page {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 30px 16px;
-    background-color: var(--background-color);
+    background: linear-gradient(140deg, #e5f1f4 0%, #f4f8fa 52%, #ffffff 100%);
 }
 
 .auth-card {
     width: 100%;
     max-width: 460px;
     padding: 35px;
-    background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: var(--large-radius);
+    background: var(--surface-color);
     box-shadow: var(--card-shadow);
 }
 
@@ -245,10 +261,71 @@ textarea {
     font-size: 10px;
 }
 
-/*diseño responsive*/
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--light-text-color);
+    cursor: pointer;
+}
+
+.password-rules {
+    display: grid;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.password-rules p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--light-text-color);
+    font-size: 11px;
+}
+
+.password-rules .valid {
+    color: var(--secondary-color);
+}
+
+.form-message {
+    min-height: 16px;
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: var(--danger-color);
+}
+
+.form-message.success {
+    color: var(--secondary-color);
+}
+
+/* Adaptación a móviles */
 @media (max-width: 480px) {
+    .auth-page {
+        align-items: flex-start;
+        padding: 20px 12px;
+    }
+
     .auth-card {
-        padding: 25px 20px;
+        margin: auto 0;
+        padding: 26px 20px;
     }
 
     .auth-heading h1 {
