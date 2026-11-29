@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Airea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+
+    <script src="assets/scripts/main.js" defer></script>
+</head>
+<body data-private-page="true" data-air-data="assets/data/air-quality.json" >
+<div class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="inicio.html">
+            <img src="assets/images/logo.png" alt="Logo de Airea">
+            <span>Airea</span>
+        </a>
+        <p class="sidebar-title">MENÚ PRINCIPAL</p>
+        <nav class="sidebar-links">
+            <a href="inicio.html" class="active"><span class="material-symbols-rounded">home</span>Inicio</a>
+            <a href="mapa.html"><span class="material-symbols-rounded">map</span>Mapa</a>
+            <a href="calidad.html"><span class="material-symbols-rounded">air</span>Calidad del aire</a>
+            <a href="recomendaciones.html"><span class="material-symbols-rounded">health_and_safety</span>Recomendaciones</a>
+            <a href="planificar.html"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="logout-button" type="button" data-logout>
+                <span class="material-symbols-rounded">logout</span>
+                Cerrar sesión
+            </button>
+            <div class="sidebar-user">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <div class="dashboard-top">
+            <button class="mobile-menu-toggle" type="button" data-sidebar-toggle aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+            <p class="breadcrumb">Airea / Inicio</p>
+            <div class="user-pill">
+                <span class="user-circle" data-user-initial>U</span>
+                <span data-user-name>Usuario</span>
+            </div>
+        </div>
+        <header class="page-heading page-heading-with-action">
+            <div>
+                <h1>Inicio</h1>
+                <p>Hola, <span data-user-first>Usuario</span>. Revisa las condiciones del aire antes de salir.</p>
+            </div>
+            <button class="outline-button" type="button" data-refresh>
+                <span class="material-symbols-rounded">refresh</span>
+                Actualizar información
+            </button>
+        </header>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card aqi-card span-5">
+                <div class="card-heading">
+                    <h2>Calidad del aire actual</h2>
+                    <span class="status-pill" data-level>Bueno</span>
+                </div>
+                <p class="location-line"><span class="material-symbols-rounded">location_on</span><span data-district-name>San Isidro</span>, Lima</p>
+                <div class="aqi-value" data-aqi>42</div>
+                <p>Índice de calidad del aire (ICA)</p>
+                <p class="aqi-description" data-air-summary>Condiciones favorables para actividades al aire libre.</p>
+            </article>
+
+            <article class="dashboard-card span-4">
+                <div class="card-heading">
+                    <h2>Ubicación evaluada</h2>
+                    <span class="material-symbols-rounded card-top-icon">near_me</span>
+                </div>
+                <p>Zona de consulta actual</p>
+                <div class="metric-value" data-district-name>San Isidro</div>
+                <p>Lima Metropolitana</p>
+                <a class="outline-button action-button" href="mapa.html">Cambiar ubicación</a>
+            </article>
+
+            <article class="dashboard-card span-3">
+                <h2>Última actualización</h2>
+                <div class="metric-value metric-time" data-update-time>08:30</div>
+                <p data-update-date>07 de noviembre de 2026</p>
+
+            </article>
+
+            <article class="dashboard-card span-7">
+                <div class="card-heading">
+                    <div>
+                        <h2>Tendencia de calidad del aire</h2>
+                        <p>Variación de la calidad del aire durante las últimas horas</p>
+                    </div>
+                    <span class="soft-label">Últimas 6 horas</span>
+                </div>
+                <div class="chart-bars">
+                    <div class="chart-bar" style="height:48%"></div>
+                    <div class="chart-bar" style="height:62%"></div>
+                    <div class="chart-bar" style="height:56%"></div>
+                    <div class="chart-bar" style="height:39%"></div>
+                    <div class="chart-bar" style="height:30%"></div>
+                    <div class="chart-bar" style="height:26%"></div>
+                </div>
+                <div class="chart-labels"><span>04:00</span><span>05:00</span><span>06:00</span><span>07:00</span><span>08:00</span><span>09:00</span></div>
+                <p class="small-note">Consulta las fuentes oficiales para revisar las mediciones actualizadas.</p>
+            </article>
+
+            <article class="dashboard-card span-5">
+                <div class="card-heading">
+                    <div>
+                        <h2>Pronóstico para hoy</h2>
+                        <p>Condición estimada en las próximas horas</p>
+                    </div>
+                    <span class="material-symbols-rounded card-top-icon">partly_cloudy_day</span>
+                </div>
+                <div class="forecast-list" data-home-forecast>
+                    <div class="forecast-item"><span>10:00</span><strong>38</strong><small>Bueno</small></div>
+                    <div class="forecast-item"><span>12:00</span><strong>45</strong><small>Bueno</small></div>
+                    <div class="forecast-item"><span>14:00</span><strong>58</strong><small>Moderado</small></div>
+                    <div class="forecast-item"><span>16:00</span><strong>64</strong><small>Moderado</small></div>
+                </div>
+            </article>
+
+            <article class="dashboard-card span-12 quick-actions-card">
+                <h2>¿Qué deseas hacer?</h2>
+                <p>Accede a las herramientas principales de Airea.</p>
+                <div class="quick-actions">
+                    <a class="btn btn-primary" href="calidad.html"><span class="material-symbols-rounded">air</span>Ver detalle ambiental</a>
+                    <a class="btn btn-secondary" href="recomendaciones.html"><span class="material-symbols-rounded">health_and_safety</span>Ver recomendación</a>
+                    <a class="btn btn-accent" href="planificar.html"><span class="material-symbols-rounded">route</span>Planificar actividad</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
