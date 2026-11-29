@@ -1,0 +1,120 @@
+{
+  "actualizacion": {
+    "fecha": "25 de noviembre de 2026",
+    "hora": "10:30 a. m."
+  },
+  "distritos": [
+    {
+      "nombre": "San Isidro",
+      "zona": "Distrito de San Isidro",
+      "aqi": 42,
+      "nivel": "Bueno",
+      "pm25": 8.4,
+      "pm10": 18.2,
+      "no2": 12,
+      "o3": 21,
+      "lat": -12.0978,
+      "lng": -77.0365
+    },
+    {
+      "nombre": "Miraflores",
+      "zona": "Zona costera",
+      "aqi": 48,
+      "nivel": "Bueno",
+      "pm25": 9.1,
+      "pm10": 19.0,
+      "no2": 14,
+      "o3": 22,
+      "lat": -12.1211,
+      "lng": -77.0297
+    },
+    {
+      "nombre": "San Borja",
+      "zona": "Zona urbana",
+      "aqi": 76,
+      "nivel": "Moderado",
+      "pm25": 16.5,
+      "pm10": 30.2,
+      "no2": 19,
+      "o3": 31,
+      "lat": -12.1073,
+      "lng": -76.9995
+    },
+    {
+      "nombre": "La Molina",
+      "zona": "Zona este",
+      "aqi": 39,
+      "nivel": "Bueno",
+      "pm25": 7.8,
+      "pm10": 16.4,
+      "no2": 10,
+      "o3": 19,
+      "lat": -12.0851,
+      "lng": -76.9479
+    },
+    {
+      "nombre": "Jesús María",
+      "zona": "Zona céntrica",
+      "aqi": 82,
+      "nivel": "Moderado",
+      "pm25": 18.2,
+      "pm10": 32.0,
+      "no2": 21,
+      "o3": 34,
+      "lat": -12.0776,
+      "lng": -77.0482
+    }
+  ],
+  "pronostico": [
+    {
+      "hora": "10:00",
+      "aqi": 38
+    },
+    {
+      "hora": "12:00",
+      "aqi": 45
+    },
+    {
+      "hora": "14:00",
+      "aqi": 58
+    },
+    {
+      "hora": "16:00",
+      "aqi": 64
+    }
+  ],
+  "horarios": [
+    {
+      "hora": "08:00 a. m.",
+      "aqi": 51
+    },
+    {
+      "hora": "10:00 a. m.",
+      "aqi": 38
+    },
+    {
+      "hora": "12:00 p. m.",
+      "aqi": 45
+    },
+    {
+      "hora": "04:00 p. m.",
+      "aqi": 67
+    }
+  ],
+  "rutas": [
+    {
+      "nombre": "Ruta A · Parque El Olivar",
+      "tipo": "Ruta recomendada",
+      "aqi": 38,
+      "distancia": "2.1 km",
+      "descripcion": "Menor exposición estimada · Recorrido referencial de 2.1 km."
+    },
+    {
+      "nombre": "Ruta B · Avenida principal",
+      "tipo": "Alternativa",
+      "aqi": 64,
+      "distancia": "1.8 km",
+      "descripcion": "Mayor exposición estimada · Recorrido referencial de 1.8 km."
+    }
+  ]
+}
